@@ -26,8 +26,10 @@ stack (`compose.yml`, `Makefile`, `.env.example`) and a root
 - The release workflow runs on `push` to `main`; `workflow_dispatch` is also
   active.
 - Each release workflow run resolves the POM version's `v<version>` Release. An
-  existing Release is a no-op. When absent, it builds the POM version's jar,
-  retains an existing tag or creates an absent one, then creates the Release.
+  existing Release is a no-op. When absent, it builds the POM version's jar
+  and its `SHA256SUMS`, attests the jar's build provenance, retains an existing
+  tag only if it points to the built commit or creates an absent one, then
+  creates the Release with the jar and `SHA256SUMS`.
 - Do not change release triggers, pinned action revisions, artifact naming, or
   token permissions without an explicit release-workflow change.
 
