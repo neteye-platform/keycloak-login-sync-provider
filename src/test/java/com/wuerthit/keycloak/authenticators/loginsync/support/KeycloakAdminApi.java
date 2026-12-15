@@ -302,13 +302,12 @@ public class KeycloakAdminApi {
                 authenticationExecutions(realm, flowAlias).stream()
                         .filter(candidate -> executionMatches(candidate, provider))
                         .findFirst()
-                        .orElseThrow(
-                                () ->
-                                        new IOException(
-                                                "No execution for provider or display name '"
-                                                        + provider
-                                                        + "' in flow "
-                                                        + flowAlias));
+                        .orElseThrow(() ->
+                                new IOException(
+                                        "No execution for provider or display name '"
+                                                + provider
+                                                + "' in flow "
+                                                + flowAlias));
         execution.put("requirement", requirement);
         put(executionsPath(realm, flowAlias), execution);
     }
@@ -320,13 +319,12 @@ public class KeycloakAdminApi {
                 authenticationExecutions(realm, flowAlias).stream()
                         .filter(candidate -> executionMatches(candidate, provider))
                         .findFirst()
-                        .orElseThrow(
-                                () ->
-                                        new IOException(
-                                                "No execution for provider or display name '"
-                                                        + provider
-                                                        + "' in flow "
-                                                        + flowAlias));
+                        .orElseThrow(() ->
+                                new IOException(
+                                        "No execution for provider or display name '"
+                                                + provider
+                                                + "' in flow "
+                                                + flowAlias));
         execution.put("priority", priority);
         put(executionsPath(realm, flowAlias), execution);
     }
@@ -449,15 +447,14 @@ public class KeycloakAdminApi {
         String location =
                 response.headers()
                         .firstValue("Location")
-                        .orElseThrow(
-                                () ->
-                                        new IOException(
-                                                "POST "
-                                                        + path
-                                                        + " failed: HTTP "
-                                                        + response.statusCode()
-                                                        + ", missing Location header. Body:\n"
-                                                        + response.body()));
+                        .orElseThrow(() ->
+                                new IOException(
+                                        "POST "
+                                                + path
+                                                + " failed: HTTP "
+                                                + response.statusCode()
+                                                + ", missing Location header. Body:\n"
+                                                + response.body()));
         return location.substring(location.lastIndexOf('/') + 1);
     }
 

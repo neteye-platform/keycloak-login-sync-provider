@@ -85,12 +85,11 @@ class SyncPayloadTest {
         assertEquals(2, SyncPayload.class.getRecordComponents().length);
         assertTrue(
                 java.util.Arrays.stream(SyncPayload.class.getRecordComponents())
-                        .noneMatch(
-                                component ->
-                                        component
-                                                .getName()
-                                                .toLowerCase(java.util.Locale.ROOT)
-                                                .contains("event")));
+                        .noneMatch(component ->
+                                component
+                                        .getName()
+                                        .toLowerCase(java.util.Locale.ROOT)
+                                        .contains("event")));
 
         for (java.lang.reflect.Constructor<?> constructor :
                 SyncPayload.class.getDeclaredConstructors()) {

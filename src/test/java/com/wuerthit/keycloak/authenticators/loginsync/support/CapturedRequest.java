@@ -36,14 +36,13 @@ public record CapturedRequest(
     @Override
     public String toString() {
         StringJoiner renderedHeaders = new StringJoiner(", ", "{", "}");
-        headers.forEach(
-                (name, values) -> {
-                    if (name.equalsIgnoreCase("Authorization")) {
-                        renderedHeaders.add(name + "=" + redactedAuthorization(values));
-                    } else {
-                        renderedHeaders.add(name + "=" + values);
-                    }
-                });
+        headers.forEach((name, values) -> {
+            if (name.equalsIgnoreCase("Authorization")) {
+                renderedHeaders.add(name + "=" + redactedAuthorization(values));
+            } else {
+                renderedHeaders.add(name + "=" + values);
+            }
+        });
         return "CapturedRequest[method="
                 + method
                 + ", path="
@@ -58,11 +57,10 @@ public record CapturedRequest(
     private static Map<String, List<String>> immutableHeaders(Map<String, List<String>> headers) {
         Objects.requireNonNull(headers, "headers");
         Map<String, List<String>> copy = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
-        headers.forEach(
-                (name, values) ->
-                        copy.put(
-                                Objects.requireNonNull(name, "header name"),
-                                List.copyOf(Objects.requireNonNull(values, "header values"))));
+        headers.forEach((name, values) ->
+                copy.put(
+                        Objects.requireNonNull(name, "header name"),
+                        List.copyOf(Objects.requireNonNull(values, "header values"))));
         return Collections.unmodifiableMap(copy);
     }
 
