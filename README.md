@@ -198,8 +198,19 @@ Deploy the built JAR into `/opt/keycloak/providers`.
 
 To release, update `<version>` in `pom.xml` and merge the change to `main`. The
 workflow reads that version. If a GitHub Release for `vX.Y.Z` already exists,
-the workflow does nothing. Otherwise it builds the jar, retains an existing tag
-or creates a missing one, then creates the GitHub Release.
+the workflow does nothing. Otherwise it builds the jar, attests its build
+provenance, retains an existing tag only if it points to the built commit or
+creates a missing one, then creates the GitHub Release with the jar and a
+`SHA256SUMS` file.
+
+To verify a downloaded jar:
+
+```sh
+sha256sum -c SHA256SUMS
+gh attestation verify keycloak-login-sync-provider-X.Y.Z.jar \
+  --repo neteye-platform/keycloak-login-sync-provider
+```
+
 Keycloak itself is pinned by the `keycloak.version` property, which drives both
 the compile dependencies and the container image the tests run against.
 
