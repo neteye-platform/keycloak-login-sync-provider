@@ -558,18 +558,15 @@ class LoginSyncIT {
                 admin.authenticationExecutions(realm, FLOW_ALIAS).stream()
                         .filter(execution -> execution.path("level").asInt() == 0)
                         .filter(execution -> execution.path("authenticationFlow").asBoolean())
-                        .filter(
-                                execution ->
-                                        execution
-                                                .path("displayName")
-                                                .asText()
-                                                .toLowerCase()
-                                                .contains("forms"))
+                        .filter(execution ->
+                                execution
+                                        .path("displayName")
+                                        .asText()
+                                        .toLowerCase()
+                                        .contains("forms"))
                         .findFirst()
-                        .orElseThrow(
-                                () ->
-                                        new AssertionError(
-                                                "The copied browser flow has no forms subflow"));
+                        .orElseThrow(() ->
+                                new AssertionError("The copied browser flow has no forms subflow"));
         admin.updateExecutionRequirement(
                 realm, FLOW_ALIAS, forms.path("displayName").asText(), "REQUIRED");
         admin.updateExecutionPriority(
@@ -714,9 +711,8 @@ class LoginSyncIT {
                         ? PERMISSIONSYNC_AUDIENCE.equals(claims.path("aud").asText())
                         : claims.path("aud")
                                 .valueStream()
-                                .anyMatch(
-                                        audience ->
-                                                PERMISSIONSYNC_AUDIENCE.equals(audience.asText())),
+                                .anyMatch(audience ->
+                                        PERMISSIONSYNC_AUDIENCE.equals(audience.asText())),
                 "The token must contain the PermissionSync audience");
     }
 

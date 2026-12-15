@@ -276,18 +276,16 @@ class LoginSyncAuthenticatorTest {
         LoginFormsProvider form = mock(LoginFormsProvider.class);
         AtomicReference<String> renderedKey = new AtomicReference<>();
         when(form.setError(anyString()))
-                .thenAnswer(
-                        invocation -> {
-                            renderedKey.set(invocation.getArgument(0));
-                            return form;
-                        });
+                .thenAnswer(invocation -> {
+                    renderedKey.set(invocation.getArgument(0));
+                    return form;
+                });
         when(form.createErrorPage(any()))
-                .thenAnswer(
-                        invocation -> {
-                            Response response = mock(Response.class);
-                            when(response.getEntity()).thenReturn(renderedKey.get());
-                            return response;
-                        });
+                .thenAnswer(invocation -> {
+                    Response response = mock(Response.class);
+                    when(response.getEntity()).thenReturn(renderedKey.get());
+                    return response;
+                });
         when(context.form()).thenReturn(form);
 
         authenticator(CONFIGURED).authenticate(context);

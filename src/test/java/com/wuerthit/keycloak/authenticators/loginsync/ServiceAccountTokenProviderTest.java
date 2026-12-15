@@ -130,11 +130,10 @@ class ServiceAccountTokenProviderTest {
         List<Future<TokenHandle>> results = new ArrayList<>();
         for (int caller = 0; caller < 32; caller++) {
             results.add(
-                    callers.submit(
-                            () -> {
-                                assertTrue(startGate.await(2, TimeUnit.SECONDS));
-                                return provider.acquire(TEST_SCOPE);
-                            }));
+                    callers.submit(() -> {
+                        assertTrue(startGate.await(2, TimeUnit.SECONDS));
+                        return provider.acquire(TEST_SCOPE);
+                    }));
         }
 
         startGate.countDown();
@@ -297,12 +296,11 @@ class ServiceAccountTokenProviderTest {
         List<Future<TokenHandle>> results = new ArrayList<>();
         for (int caller = 0; caller < callerCount; caller++) {
             results.add(
-                    callers.submit(
-                            () -> {
-                                assertTrue(startGate.await(2, TimeUnit.SECONDS));
-                                callsIssued.countDown();
-                                return provider.acquire(TEST_SCOPE);
-                            }));
+                    callers.submit(() -> {
+                        assertTrue(startGate.await(2, TimeUnit.SECONDS));
+                        callsIssued.countDown();
+                        return provider.acquire(TEST_SCOPE);
+                    }));
         }
 
         startGate.countDown();
@@ -525,11 +523,10 @@ class ServiceAccountTokenProviderTest {
                         failure.getMessage(),
                         stackTrace.toString());
 
-        renderings.forEach(
-                rendered -> {
-                    assertFalse(rendered.contains(TOKEN_SENTINEL), "raw token leaked");
-                    assertFalse(rendered.contains(SECRET_SENTINEL), "client secret leaked");
-                });
+        renderings.forEach(rendered -> {
+            assertFalse(rendered.contains(TOKEN_SENTINEL), "raw token leaked");
+            assertFalse(rendered.contains(SECRET_SENTINEL), "client secret leaked");
+        });
         assertEquals("TokenHandle[generation=1]", handle.toString());
         assertEquals("ServiceAccountTokenProvider[cachedScopes=1]", provider.toString());
         assertFalse(provider.toString().contains("permissionsync"), "scope leaked");

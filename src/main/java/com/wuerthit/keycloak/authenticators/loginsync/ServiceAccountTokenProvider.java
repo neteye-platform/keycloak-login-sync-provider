@@ -120,11 +120,10 @@ public class ServiceAccountTokenProvider implements AutoCloseable {
     public void invalidateIfCurrent(String scope, TokenHandle handle) {
         ScopeSlot slot = slotFor(scope);
         Objects.requireNonNull(handle, "handle");
-        slot.cachedToken.updateAndGet(
-                current ->
-                        current != null && current.handle().generation() == handle.generation()
-                                ? null
-                                : current);
+        slot.cachedToken.updateAndGet(current ->
+                current != null && current.handle().generation() == handle.generation()
+                        ? null
+                        : current);
     }
 
     @Override

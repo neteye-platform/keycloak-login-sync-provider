@@ -167,15 +167,14 @@ public class BrowserLogin {
         String location =
                 response.headers()
                         .firstValue("Location")
-                        .orElseThrow(
-                                () ->
-                                        new AssertionError(
-                                                "Redirect from "
-                                                        + current
-                                                        + " returned HTTP "
-                                                        + response.statusCode()
-                                                        + " without a Location header. Body:\n"
-                                                        + response.body()));
+                        .orElseThrow(() ->
+                                new AssertionError(
+                                        "Redirect from "
+                                                + current
+                                                + " returned HTTP "
+                                                + response.statusCode()
+                                                + " without a Location header. Body:\n"
+                                                + response.body()));
         return current.resolve(location);
     }
 
@@ -266,26 +265,25 @@ public class BrowserLogin {
 
         @Override
         public void put(URI uri, Map<String, List<String>> responseHeaders) {
-            responseHeaders.forEach(
-                    (header, values) -> {
-                        if (header == null || !header.equalsIgnoreCase("Set-Cookie")) {
-                            return;
-                        }
-                        for (String value : values) {
-                            String pair = value.split(";", 2)[0];
-                            int split = pair.indexOf('=');
-                            if (split < 0) {
-                                continue;
-                            }
-                            String name = pair.substring(0, split).trim();
-                            String content = pair.substring(split + 1).trim();
-                            if (content.isEmpty()) {
-                                cookies.remove(name);
-                            } else {
-                                cookies.put(name, content);
-                            }
-                        }
-                    });
+            responseHeaders.forEach((header, values) -> {
+                if (header == null || !header.equalsIgnoreCase("Set-Cookie")) {
+                    return;
+                }
+                for (String value : values) {
+                    String pair = value.split(";", 2)[0];
+                    int split = pair.indexOf('=');
+                    if (split < 0) {
+                        continue;
+                    }
+                    String name = pair.substring(0, split).trim();
+                    String content = pair.substring(split + 1).trim();
+                    if (content.isEmpty()) {
+                        cookies.remove(name);
+                    } else {
+                        cookies.put(name, content);
+                    }
+                }
+            });
         }
 
         @Override
